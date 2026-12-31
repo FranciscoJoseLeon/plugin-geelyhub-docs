@@ -133,19 +133,19 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(tok.value).then(function () {
                     sm.className = 'st ok';
-                    sm.textContent = 'Token copied! Return to Jeedom, paste it in Step 4, and click Send 6-Digit OTP.';
+                    sm.textContent = 'Token copied! Return to Jeedom, paste it below, and click Send 6-Digit OTP.';
                 }).catch(function () {
                     try {
                         document.execCommand('copy');
                         sm.className = 'st ok';
-                        sm.textContent = 'Token copied! Return to Jeedom and paste it in Step 4.';
+                        sm.textContent = 'Token copied! Return to Jeedom and paste it.';
                     } catch (e) {}
                 });
             } else {
                 try {
                     document.execCommand('copy');
                     sm.className = 'st ok';
-                    sm.textContent = 'Token copied! Return to Jeedom and paste it in Step 4.';
+                    sm.textContent = 'Token copied! Return to Jeedom and paste it.';
                 } catch (e) {}
             }
         }
@@ -198,7 +198,7 @@
                         try {
                             window.opener.postMessage({type: 'GeelyHub_captcha_result', data: v}, '*');
                             sm.className = 'st ok';
-                            sm.textContent = 'Verification complete! Sending OTP to Jeedom...';
+                            sm.textContent = 'Verification complete! Asking Geely to send the 6-digit OTP to your email...';
                             setTimeout(function () { window.close(); }, 1200);
                             return;
                         } catch (e) {}
